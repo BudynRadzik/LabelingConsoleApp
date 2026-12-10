@@ -269,18 +269,16 @@ W przypadku pracy z urządzeniami:
    podać kolejne Id , nazwę  oraz przypisać ścieżkę dostępu `Path`
 - Dynamiczne pola znajdujące się na etykiecie np. `"{{WEIGHT}}"` lub inne  należy  dodać w  klasie `ZebraUsbLabelPrinter` w oznaczonym miejscu
 - Przykład:
--  
-  `string payload = template`
+- 
+```csharp
+string payload = template
+    .Replace("{{WEIGHT}}", weighing.Weight.ToString("0.###", CultureInfo.InvariantCulture))
+    .Replace("{{EXPIRATIONDATE}}", weighing.WeighedAt.ToLocalTime().ToString("yyyy-MM-dd "))  
+    .Replace("{{PARTIALNUMBER}}", weighing.PartialNumber ?? string.Empty);
+```
+  
+  
 
-  `.Replace("{{WEIGHT}}", weighing.Weight.ToString("0.###", CultureInfo.InvariantCulture))`  
-  
-  `.Replace("{{EXPIRATIONDATE}}", weighing.WeighedAt.ToLocalTime().ToString("yyyy-MM-dd "))`  
-  
-  `.Replace("{{PARTIALNUMBER}}", weighing.PartialNumber ?? string.Empty);`
-
-  
-  
----
 
 <a id="plan-dalszego-rozwoju"></a>
 <h2> 11. Plan dalszego rozwoju 🎯 </h2>
