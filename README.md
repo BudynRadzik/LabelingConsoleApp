@@ -305,11 +305,7 @@ Possible directions for future improvements:
 
 This section can contain screenshots demonstrating the application in action.
 
-Example of how to add an image:
-
-```markdown
-![Application Main Menu](docs/screenshots/menu-glowne.png)
-```
+![Application Main Menu](Screenshots/Example_Label.png)
 
 ---
 
