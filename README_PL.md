@@ -274,7 +274,11 @@ W przypadku pracy z urządzeniami:
 
   `.Replace("{{WEIGHT}}", weighing.Weight.ToString("0.###", CultureInfo.InvariantCulture))`  
   
-  `.Replace("{{DATE}}", weighing.WeighedAt.ToLocalTime().ToString("yyyy-MM-dd "));`  
+  `.Replace("{{EXPIRATIONDATE}}", weighing.WeighedAt.ToLocalTime().ToString("yyyy-MM-dd "))`  
+  
+  `.Replace("{{PARTIALNUMBER}}", weighing.PartialNumber ?? string.Empty);`
+
+  
   
 ---
 
@@ -298,11 +302,11 @@ Możliwe kierunki rozbudowy projektu:
 
 W tej sekcji można umieścić zrzuty ekranu prezentujące działanie aplikacji.
 
-Przykład dodania obrazu:
 
-```markdown
-![Menu główne aplikacji](docs/screenshots/menu-glowne.png)
-```
+
+
+![Menu główne aplikacji](Screenshots/Example_Label.png)
+
 
 ---
 
