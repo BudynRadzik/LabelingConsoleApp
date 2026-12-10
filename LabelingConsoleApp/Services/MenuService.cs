@@ -21,6 +21,8 @@ namespace LabelingConsole.Services
             Console.WriteLine("1. Zmień format etykiety");
             Console.WriteLine("2. Zmień liczbę etykiet");
             Console.WriteLine("3. Zmień tryb ważenia (Manualny/Automatyczny)");
+            Console.WriteLine("4. Zmień liczbę dni ważności");
+            Console.WriteLine("5. Zmień numer partii");
             Console.WriteLine("Q. Powrót do głównego menu");
         }
         public void DisplayLabelFormats(List<LabelFormat> labelFormats)

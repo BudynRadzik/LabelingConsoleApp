@@ -78,9 +78,49 @@ namespace LabelingConsole.Services
                         }
                         break;
 
+                    case "4":
+                            while (true)
+                            {
+                            Console.WriteLine($"Aktualna liczba dni ważności: {settings.ExpirationDays}");
+                            Console.WriteLine("Podaj nową liczbę dni ważności: ");
+                            string? newExpirationDaysInput = Console.ReadLine()?.Trim();
+                            if (int.TryParse(newExpirationDaysInput, out int newExpirationDays) && newExpirationDays >= 0)
+                            {
+                                settings.ExpirationDays = newExpirationDays;
+                                Console.WriteLine($"Ustawiono nową liczbę dni ważności: {settings.ExpirationDays}");
+                                break;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Nieprawidłowa liczba dni. Spróbuj ponownie.");
+                            }
+                        }
+                        break;
+                        case "5":
+                            while (true)
+                            {
+                            Console.WriteLine($"Aktualny numer partii: {settings.PartialNumber}");
+                            Console.WriteLine("Podaj nowy numer partii: ");
+                            string? newPartialNumberInput = Console.ReadLine()?.Trim();
+                            if (!string.IsNullOrEmpty(newPartialNumberInput))
+                            {
+                                settings.PartialNumber = newPartialNumberInput;
+                                Console.WriteLine($"Ustawiono nowy numer partii: {settings.PartialNumber}");
+                                break;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Nieprawidłowy numer partii. Spróbuj ponownie.");
+                            }
+                        }
+                            break;
+
                     case "Q":
-                        Console.WriteLine($"  Aktualna Ilość etykiet {settings.NumberOfLabels}," +
-                            $"Aktualny format : {settings.LabelFormatId} ");
+                        Console.WriteLine(
+                            $"Aktualna Ilość etykiet {settings.NumberOfLabels},\n" +
+                            $"Aktualny format : {settings.LabelFormatId} \n" +
+                            $"Aktualny numer partii: {settings.PartialNumber}" +
+                            $"Aktualna ilość dni daty ważności: {settings.ExpirationDays}");
                         isChangingSettings = false;
                         break;
 

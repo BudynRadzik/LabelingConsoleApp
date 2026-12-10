@@ -4,7 +4,7 @@ using LabelingConsole.Infrastructure.Console;
 using LabelingConsole.Infrastructure.Printing;
 using LabelingConsole.Infrastructure.Scale;
 using LabelingConsole.Services;
-using System.IO.Ports;
+
 
 class Program
 {
@@ -12,8 +12,8 @@ class Program
     {
         var labelFormats = new List<LabelFormat>
         {
-            new LabelFormat { Id = 1, Name = "Standard 58x40", TemplatePath = "labels/58x40.epl" },
-            new LabelFormat { Id = 2, Name = "Duża 100x70", TemplatePath = "labels/etykieta testowa1.prn" }
+            new LabelFormat { Id = 1, Name = "Standard 80x60 ZPL", TemplatePath = "Labels/80x60.prn" },
+            new LabelFormat { Id = 2, Name = "Standard 80x60 ZPL", TemplatePath = "Labels/TestLabel.prn" }
         };
 
         var menuService = new MenuService();
@@ -22,7 +22,8 @@ class Program
         //var labelPrinterService = new LabelPrinterService();
         var appOutput = new ConsoleAppOutput();
         var appInput = new ConsoleAppInput();
-        var labelPrinterService = new ZebraUsbLabelPrinter("ZDesigner LP 2844");
+        //var labelPrinterService = new ZebraUsbLabelPrinter("ZDesigner LP 2844");
+        var labelPrinterService = new ZebraUsbLabelPrinter("ZEBRA ZD420-203dpi ZPL");
 
         var manualWeighingService = new WeighingService(
             new ManualWeighingSource(),
@@ -66,6 +67,7 @@ class Program
                 automaticWeighingService,
                 settingsService);
         }
+        
     }
 
     private static int ReadLabelFormatId(MenuService menuService, List<LabelFormat> labelFormats)

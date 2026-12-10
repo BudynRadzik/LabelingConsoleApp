@@ -36,8 +36,9 @@ namespace LabelingConsole.Infrastructure.Printing
 
             string payload = template
                 .Replace("{{WEIGHT}}", weighing.Weight.ToString("0.###", CultureInfo.InvariantCulture))
-                .Replace("{{DATE}}", weighing.WeighedAt.ToLocalTime().ToString("yyyy-MM-dd "));
-               // .Replace("{{FORMAT}}", weighing.LabelFormatId.ToString());
+                .Replace("{{EXPIRATIONDATE}}", weighing.ExpirationDate.ToLocalTime().ToString("dd MM yyyy "))
+                .Replace("{{PARTIALNUMBER}}", weighing.PartialNumber ?? string.Empty);
+            // tutaj dodajemy pola dynamiczne, jeśli są potrzebne
 
             for (int i = 0; i < weighing.NumberOfLabels; i++)
             {

@@ -19,7 +19,10 @@ namespace LabelingConsole.Services
            _input = input;
         }
 
-        public void ManualWeighing(WeighingSettings settings, List<Weighing> weighings, List<LabelFormat> labelFormats)
+        public void ManualWeighing(
+            WeighingSettings settings,
+            List<Weighing> weighings,
+            List<LabelFormat> labelFormats)
         {
             if (!_weightSource.TryReadWeight(out decimal measuredWeight, out string? error))
             {
@@ -37,10 +40,19 @@ namespace LabelingConsole.Services
                 _output.Error(errorFormat?? "Nieznany błąd wyboru formatu etykiety.");
                 return;
             }
-            ProcessWeight(measuredWeight, settings.LabelFormatId, settings.NumberOfLabels, weighings, selectedFormat?.TemplatePath ?? string.Empty);
+            ProcessWeight(measuredWeight,
+                settings.LabelFormatId,
+                settings.NumberOfLabels,
+                settings.ExpirationDays,
+                weighings,
+                selectedFormat?.TemplatePath ?? string.Empty,
+                settings.PartialNumber);
         }
 
-        public void AutoWeighing(WeighingSettings settings, List<Weighing> weighings, List<LabelFormat> labelFormats)
+        public void AutoWeighing(
+            WeighingSettings settings,
+            List<Weighing> weighings,
+            List<LabelFormat> labelFormats)
         {
            if (!TryGetSelectedFormat(settings, labelFormats, out var selectedFormat, out var errorFormat))
            {
@@ -76,24 +88,37 @@ namespace LabelingConsole.Services
                     measuredWeight,
                     settings.LabelFormatId,
                     settings.NumberOfLabels,
+                    settings.ExpirationDays,
                     weighings,
-                    selectedFormat?.TemplatePath ?? string.Empty);
+                    selectedFormat?.TemplatePath ?? string.Empty,
+                    settings.PartialNumber);
                 Thread.Sleep(AutoPollingDelayMs);
             }
         }
-        private void ProcessWeight(decimal measuredWeight, int labelFormatId, int numberOfLabels, List<Weighing> weighings, string templatePath)
+        private void ProcessWeight(
+            decimal measuredWeight,
+            int labelFormatId,
+            int numberOfLabels,
+            int expirationDays,
+            List<Weighing> weighings,
+            string templatePath,
+            string partialNumber)
         {
             if (measuredWeight <= 0)
             {
                 _output.Info($"Czekam na produkt.");
                 return;
             }
-            var weighing = new Weighing(measuredWeight, labelFormatId, numberOfLabels);
+            var expirationDate = DateTime.Now.AddDays(expirationDays);
+            var weighing = new Weighing(measuredWeight, labelFormatId, numberOfLabels,expirationDate, partialNumber);
             weighing.Id = weighings.Count + 1;
             weighings.Add(weighing);
-            _output.Info($"Waga: {weighing.Weight} kg  ");
-            _output.Info($"Liczba etykiet: {weighing.NumberOfLabels}  ");
+            _output.Info($"Waga: {weighing.Weight} kg \n ");
+            _output.Info($"Liczba etykiet: {weighing.NumberOfLabels} \n ");
             _output.Info($"Format etykiety: {weighing.LabelFormatId} \n ");
+            _output.Info($"Data ważności: {weighing.ExpirationDate:dd.MM.yyyy} \n");
+            _output.Info($"Numer partii: {weighing.PartialNumber} \n");
+
             if (!_labelPrinter.TryPrintLabel(weighing,templatePath, out var printError))
             {
                 _output.Error(printError?? "Nieznany błąd drukowania etykiety.");
