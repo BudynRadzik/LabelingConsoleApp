@@ -280,7 +280,8 @@ When working with external devices:
 ```csharp
 string payload = template
     .Replace("{{WEIGHT}}", weighing.Weight.ToString("0.###", CultureInfo.InvariantCulture))
-    .Replace("{{DATE}}", weighing.WeighedAt.ToLocalTime().ToString("yyyy-MM-dd "));
+    .Replace("{{EXPIRATIONDATE}}", weighing.WeighedAt.ToLocalTime().ToString("yyyy-MM-dd "))  
+    .Replace("{{PARTIALNUMBER}}", weighing.PartialNumber ?? string.Empty);
 ```
 
 ---
